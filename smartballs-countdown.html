@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101629">
+<meta name="description" content="Обратный отсчёт до запуска сайта и игры Smart Balls — Умные шарики. 24 декабря 2026 года в 22:00 по времени Казахстана.">
+<title>Smart Balls — скоро запуск!</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{min-height:100vh;display:grid;place-items:center;padding:22px;color:#fff;background:radial-gradient(ellipse at 50% 0%,#263b64 0,#17233d 38%,#0b1020 100%);overflow:hidden}
+main{position:relative;width:min(100%,560px);text-align:center;padding:30px 22px 28px;border:1px solid #ffffff25;border-radius:28px;background:#111b30dd;box-shadow:0 24px 80px #0008;backdrop-filter:blur(8px)}
+.brand{font-weight:900;letter-spacing:.16em;color:#ffdc7b;font-size:clamp(25px,7vw,38px)}
+.name{font-size:clamp(18px,4.8vw,25px);font-weight:800;letter-spacing:.12em;margin-top:5px}
+.tagline{color:#c5d2ec;margin:12px 0 20px;font-size:15px}
+.balloons{height:104px;display:flex;justify-content:center;align-items:center;gap:10px;font-size:clamp(38px,10vw,62px);filter:drop-shadow(0 8px 10px #0005)}
+.balloons span{display:inline-block;animation:float 3s ease-in-out infinite}.balloons span:nth-child(2){animation-delay:.45s}.balloons span:nth-child(3){animation-delay:.9s}.balloons span:nth-child(4){animation-delay:1.35s}
+@keyframes float{0%,100%{transform:translateY(5px) rotate(-5deg)}50%{transform:translateY(-12px) rotate(5deg)}}
+.eyebrow{font-size:13px;letter-spacing:.18em;color:#c8d5ee;font-weight:800;margin:12px 0 16px}
+.timer{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.unit{padding:15px 6px 12px;border-radius:17px;background:linear-gradient(160deg,#2a4168,#1b2b48);border:1px solid #ffffff1a}
+.value{font-size:clamp(36px,10vw,58px);font-weight:900;line-height:1;color:#ffdc7b;font-variant-numeric:tabular-nums}
+.label{font-size:11px;letter-spacing:.13em;color:#d8e2f5;margin-top:9px}
+.date{margin:22px 0 7px;font-size:20px;font-weight:850;letter-spacing:.06em}
+.zone{color:#aebedb;font-size:13px}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:9px 14px;border-radius:999px;background:#173c36;color:#a9f0d1;font-size:12px;font-weight:800;letter-spacing:.08em}
+.dot{width:8px;height:8px;border-radius:50%;background:#53e0a4;box-shadow:0 0 12px #53e0a4}
+footer{margin-top:22px;color:#8fa2c4;font-size:12px}
+@media(max-width:360px){main{padding:24px 14px}.timer{gap:6px}.unit{padding:13px 3px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">SMART BALLS</div>
+  <div class="name">УМНЫЕ ШАРИКИ</div>
+  <p class="tagline">Скоро открываем наш сайт и выпускаем игру!</p>
+  <div class="balloons" aria-hidden="true"><span>🎈</span><span>🎈</span><span>⭐</span><span>🎈</span></div>
+  <div class="eyebrow" id="headline">ДО ЗАПУСКА ОСТАЛОСЬ</div>
+  <div class="timer" role="timer" aria-live="off">
+    <div class="unit"><div class="value" id="hours">00</div><div class="label">ЧАСОВ</div></div>
+    <div class="unit"><div class="value" id="minutes">00</div><div class="label">МИНУТ</div></div>
+    <div class="unit"><div class="value" id="seconds">00</div><div class="label">СЕКУНД</div></div>
+  </div>
+  <div class="date">24 ДЕКАБРЯ · 22:00</div>
+  <div class="zone">Время Казахстана · UTC+5</div>
+  <div class="status" id="status"><span class="dot"></span> ОБРАТНЫЙ ОТСЧЁТ ИДЁТ</div>
+  <footer>Обучающая игра для детей · Smart Balls</footer>
+</main>
+<script>
+const launchAt = new Date("2026-12-24T22:00:00+05:00").getTime();
+const $ = id => document.getElementById(id);
+function update(){
+  let left = Math.max(0, launchAt - Date.now());
+  const totalHours = Math.floor(left / 3600000);
+  const mins = Math.floor((left % 3600000) / 60000);
+  const secs = Math.floor((left % 60000) / 1000);
+  $("hours").textContent = String(totalHours).padStart(2,"0");
+  $("minutes").textContent = String(mins).padStart(2,"0");
+  $("seconds").textContent = String(secs).padStart(2,"0");
+  if(left === 0){
+    $("headline").textContent = "МЫ ЗАПУСТИЛИСЬ!";
+    $("status").innerHTML = '<span class="dot"></span> САЙТ ИГРЫ ОТКРЫТ';
+  }
+}
+update(); setInterval(update,1000);
+</script>
+</body>
+</html>
