@@ -1,1 +1,5 @@
 
+User-agent: *
+Allow: /
+
+Sitemap: https://chipssster.github.io/SmartBalls-site/sitemap.xml
