@@ -1,68 +1,227 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101629">
-<meta name="description" content="Обратный отсчёт до запуска сайта и игры Smart Balls — Умные шарики. 24 декабря 2026 года в 22:00 по времени Казахстана.">
-<title>Smart Balls — скоро запуск!</title>
+<meta name="description" content="Умные шарики — обучающая игра для детей. Знакомство с буквами и цифрами в игровой форме. Скачать для Android.">
+<title>Умные шарики — Smart Balls</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-body{min-height:100vh;display:grid;place-items:center;padding:22px;color:#fff;background:radial-gradient(ellipse at 50% 0%,#263b64 0,#17233d 38%,#0b1020 100%);overflow:hidden}
-main{position:relative;width:min(100%,560px);text-align:center;padding:30px 22px 28px;border:1px solid #ffffff25;border-radius:28px;background:#111b30dd;box-shadow:0 24px 80px #0008;backdrop-filter:blur(8px)}
-.brand{font-weight:900;letter-spacing:.16em;color:#ffdc7b;font-size:clamp(25px,7vw,38px)}
-.name{font-size:clamp(18px,4.8vw,25px);font-weight:800;letter-spacing:.12em;margin-top:5px}
-.tagline{color:#c5d2ec;margin:12px 0 20px;font-size:15px}
-.balloons{height:104px;display:flex;justify-content:center;align-items:center;gap:10px;font-size:clamp(38px,10vw,62px);filter:drop-shadow(0 8px 10px #0005)}
-.balloons span{display:inline-block;animation:float 3s ease-in-out infinite}.balloons span:nth-child(2){animation-delay:.45s}.balloons span:nth-child(3){animation-delay:.9s}.balloons span:nth-child(4){animation-delay:1.35s}
-@keyframes float{0%,100%{transform:translateY(5px) rotate(-5deg)}50%{transform:translateY(-12px) rotate(5deg)}}
-.eyebrow{font-size:13px;letter-spacing:.18em;color:#c8d5ee;font-weight:800;margin:12px 0 16px}
-.timer{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.unit{padding:15px 6px 12px;border-radius:17px;background:linear-gradient(160deg,#2a4168,#1b2b48);border:1px solid #ffffff1a}
-.value{font-size:clamp(36px,10vw,58px);font-weight:900;line-height:1;color:#ffdc7b;font-variant-numeric:tabular-nums}
-.label{font-size:11px;letter-spacing:.13em;color:#d8e2f5;margin-top:9px}
-.date{margin:22px 0 7px;font-size:20px;font-weight:850;letter-spacing:.06em}
-.zone{color:#aebedb;font-size:13px}
-.status{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:9px 14px;border-radius:999px;background:#173c36;color:#a9f0d1;font-size:12px;font-weight:800;letter-spacing:.08em}
-.dot{width:8px;height:8px;border-radius:50%;background:#53e0a4;box-shadow:0 0 12px #53e0a4}
-footer{margin-top:22px;color:#8fa2c4;font-size:12px}
-@media(max-width:360px){main{padding:24px 14px}.timer{gap:6px}.unit{padding:13px 3px}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;color:#fff;
+ font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+ background:radial-gradient(ellipse at 50% 0%,#263b64 0,#17233d 38%,#0b1020 100%);
+ min-height:100vh
+}
+a{color:inherit}
+.wrap{width:min(100% - 36px,980px);margin:auto}
+header{
+ padding:22px 0;display:flex;align-items:center;
+ justify-content:space-between;gap:18px;
+ border-bottom:1px solid #ffffff18
+}
+.logo{
+ font-weight:950;letter-spacing:.13em;
+ color:#ffdc7b;text-decoration:none;font-size:20px
+}
+.nav{display:flex;gap:20px;flex-wrap:wrap}
+.nav a{font-size:13px;color:#c5d2ec;text-decoration:none}
+.nav a:hover{color:#ffdc7b}
+.hero{text-align:center;padding:64px 0 58px}
+.orb{
+ font-size:clamp(42px,9vw,68px);height:90px;
+ display:flex;justify-content:center;gap:12px;align-items:center;
+ filter:drop-shadow(0 8px 12px #0005)
+}
+.orb span{display:inline-block;animation:float 3s ease-in-out infinite}
+.orb span:nth-child(2){animation-delay:.45s}
+.orb span:nth-child(3){animation-delay:.9s}
+.orb span:nth-child(4){animation-delay:1.35s}
+@keyframes float{
+ 0%,100%{transform:translateY(5px) rotate(-5deg)}
+ 50%{transform:translateY(-11px) rotate(5deg)}
+}
+h1{
+ margin:8px 0 4px;font-size:clamp(34px,7vw,58px);
+ font-weight:950;letter-spacing:.08em
+}
+.english{color:#ffdc7b;font-size:13px;font-weight:850;letter-spacing:.24em}
+.lead{
+ max-width:620px;margin:18px auto 28px;
+ color:#c5d2ec;font-size:17px;line-height:1.65
+}
+.btn{
+ display:inline-flex;justify-content:center;align-items:center;gap:10px;
+ padding:15px 24px;border-radius:15px;
+ background:linear-gradient(135deg,#ffe69a,#f5bf55);
+ color:#20243a;text-decoration:none;font-weight:900;
+ box-shadow:0 10px 28px #e9b84b35;
+ transition:transform .2s,filter .2s
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.small-note{margin-top:12px;color:#91a5c7;font-size:12px}
+section{padding:42px 0}
+.panel{
+ background:#111b30dd;border:1px solid #ffffff20;
+ border-radius:24px;padding:28px;box-shadow:0 18px 55px #0003
+}
+.section-title{text-align:center;font-size:25px;margin:0 0 22px;color:#ffdc7b}
+.about{max-width:720px;margin:auto;text-align:center;color:#c8d5ec;line-height:1.75}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feature{
+ padding:22px 17px;border:1px solid #ffffff18;
+ border-radius:18px;background:linear-gradient(150deg,#243858aa,#17243caa);
+ text-align:center
+}
+.feature .emoji{font-size:34px}
+.feature h3{font-size:16px;margin:10px 0 7px}
+.feature p{font-size:13px;color:#b8c8e3;line-height:1.55;margin:0}
+.release{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.version{font-weight:900;font-size:20px}
+.muted{color:#aebedb;font-size:13px;margin-top:5px}
+.release a{color:#ffdc7b;font-weight:800;text-decoration:none}
+.release a:hover{text-decoration:underline}
+.privacy{color:#c5d2ec;line-height:1.7;font-size:14px}
+.privacy a,.contact a{color:#ffdc7b;text-decoration:none}
+.contact{text-align:center;color:#c5d2ec;line-height:1.8}
+footer{
+ padding:30px 0 36px;text-align:center;color:#8498bb;
+ font-size:12px;border-top:1px solid #ffffff18;margin-top:28px
+}
+@media(max-width:680px){
+ header{align-items:flex-start;flex-direction:column}
+ .nav{gap:14px}
+ .hero{padding:46px 0 34px}
+ .features{grid-template-columns:1fr}
+ .panel{padding:22px 18px}
+ .release{align-items:flex-start;flex-direction:column}
+}
 </style>
 </head>
 <body>
+
+<header class="wrap">
+ <a class="logo" href="#">SMART BALLS</a>
+ <nav class="nav" aria-label="Основная навигация">
+  <a href="#about">Об игре</a>
+  <a href="#download">Скачать</a>
+  <a href="#versions">Версии</a>
+  <a href="#privacy">Конфиденциальность</a>
+  <a href="#contact">Контакты</a>
+ </nav>
+</header>
+
 <main>
-  <div class="brand">SMART BALLS</div>
-  <div class="name">УМНЫЕ ШАРИКИ</div>
-  <p class="tagline">Скоро открываем наш сайт и выпускаем игру!</p>
-  <div class="balloons" aria-hidden="true"><span>🎈</span><span>🎈</span><span>⭐</span><span>🎈</span></div>
-  <div class="eyebrow" id="headline">ДО ЗАПУСКА ОСТАЛОСЬ</div>
-  <div class="timer" role="timer" aria-live="off">
-    <div class="unit"><div class="value" id="hours">00</div><div class="label">ЧАСОВ</div></div>
-    <div class="unit"><div class="value" id="minutes">00</div><div class="label">МИНУТ</div></div>
-    <div class="unit"><div class="value" id="seconds">00</div><div class="label">СЕКУНД</div></div>
+ <div class="wrap hero">
+  <div class="orb" aria-hidden="true">
+   <span>🎈</span><span>🔵</span><span>⭐</span><span>🟡</span>
   </div>
-  <div class="date">24 ДЕКАБРЯ · 22:00</div>
-  <div class="zone">Время Казахстана · UTC+5</div>
-  <div class="status" id="status"><span class="dot"></span> ОБРАТНЫЙ ОТСЧЁТ ИДЁТ</div>
-  <footer>Обучающая игра для детей · Smart Balls</footer>
+  <div class="english">SMART BALLS</div>
+  <h1>УМНЫЕ ШАРИКИ</h1>
+  <p class="lead">
+   Обучающая игра для детей, в которой знакомство с буквами
+   и цифрами превращается в увлекательное занятие.
+  </p>
+  <a class="btn" href="https://github.com/Chipssster/SmartBalls-site/releases/download/v1.0.0/app-debug.apk">
+   ⬇ Скачать игру для Android
+  </a>
+  <div class="small-note">Версия 1.0.0 · APK · Android</div>
+ </div>
+
+ <section id="about" class="wrap">
+  <div class="panel">
+   <h2 class="section-title">Играем и учимся</h2>
+   <p class="about">
+    «Умные шарики» — детская обучающая игра с отдельными
+    разделами для букв и цифр. Ребёнок может знакомиться
+    с учебным материалом и выполнять небольшие задания
+    в игровой форме.
+   </p>
+  </div>
+ </section>
+
+ <section class="wrap">
+  <div class="features">
+   <article class="feature">
+    <div class="emoji">🔤</div>
+    <h3>Мир букв</h3>
+    <p>Знакомство с буквами и первые шаги к чтению.</p>
+   </article>
+   <article class="feature">
+    <div class="emoji">🔢</div>
+    <h3>Мир цифр</h3>
+    <p>Изучение чисел, счёт и задания с цифрами.</p>
+   </article>
+   <article class="feature">
+    <div class="emoji">🎈</div>
+    <h3>Игровой формат</h3>
+    <p>Обучающие задания с шариками, подсказками и звуковым сопровождением.</p>
+   </article>
+  </div>
+ </section>
+
+ <section id="download" class="wrap">
+  <div class="panel" style="text-align:center">
+   <h2 class="section-title">Скачать «Умные шарики»</h2>
+   <p class="about" style="margin-bottom:22px">
+    Установочный файл для устройств Android доступен бесплатно.
+   </p>
+   <a class="btn" href="https://github.com/Chipssster/SmartBalls-site/releases/download/v1.0.0/app-debug.apk">
+    ⬇ Скачать APK · 4,68 МБ
+   </a>
+   <p class="small-note">
+    После загрузки откройте APK-файл на Android и следуйте
+    подсказкам устройства. Система может запросить подтверждение
+    установки приложения из источника, отличного от магазина.
+   </p>
+  </div>
+ </section>
+
+ <section id="versions" class="wrap">
+  <div class="panel">
+   <h2 class="section-title">История версий</h2>
+   <div class="release">
+    <div>
+     <div class="version">Версия 1.0.0</div>
+     <div class="muted">Первый публичный выпуск · 24 декабря 2026</div>
+    </div>
+    <a href="https://github.com/Chipssster/SmartBalls-site/releases/tag/v1.0.0">
+     Страница релиза и файл APK ↗
+    </a>
+   </div>
+  </div>
+ </section>
+
+ <section id="privacy" class="wrap">
+  <div class="panel">
+   <h2 class="section-title">Конфиденциальность</h2>
+   <p class="privacy">
+    Приложение не запрашивает разрешения устройства и не собирает
+    персональные данные пользователей. Если у вас есть вопросы
+    о конфиденциальности или работе приложения, напишите разработчику:
+    <a href="mailto:semadibaron@gmail.com">semadibaron@gmail.com</a>.
+   </p>
+  </div>
+ </section>
+
+ <section id="contact" class="wrap">
+  <div class="panel contact">
+   <h2 class="section-title">Связаться с разработчиком</h2>
+   <p>Есть вопрос или предложение? Напишите нам.</p>
+   <a href="mailto:semadibaron@gmail.com">semadibaron@gmail.com</a>
+   <p class="small-note">
+    Автор игры: Евгений "Chipssster" Шаркевич
+   </p>
+  </div>
+ </section>
 </main>
-<script>
-const launchAt = new Date("2026-12-24T22:00:00+05:00").getTime();
-const $ = id => document.getElementById(id);
-function update(){
-  let left = Math.max(0, launchAt - Date.now());
-  const totalHours = Math.floor(left / 3600000);
-  const mins = Math.floor((left % 3600000) / 60000);
-  const secs = Math.floor((left % 60000) / 1000);
-  $("hours").textContent = String(totalHours).padStart(2,"0");
-  $("minutes").textContent = String(mins).padStart(2,"0");
-  $("seconds").textContent = String(secs).padStart(2,"0");
-  if(left === 0){
-    $("headline").textContent = "МЫ ЗАПУСТИЛИСЬ!";
-    $("status").innerHTML = '<span class="dot"></span> САЙТ ИГРЫ ОТКРЫТ';
-  }
-}
-update(); setInterval(update,1000);
-</script>
+
+<footer class="wrap">
+ © 2026 Smart Balls · Обучающая игра для детей
+</footer>
+
 </body>
 </html>
