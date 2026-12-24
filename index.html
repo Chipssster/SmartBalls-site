@@ -6,6 +6,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101629">
 <meta name="description" content="Умные шарики — обучающая игра для детей. Знакомство с буквами и цифрами в игровой форме. Скачать для Android.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Евгений Шаркевич">
+<link rel="canonical" href="https://chipssster.github.io/SmartBalls-site/">
+<meta name="keywords" content="Умные шарики, Smart Balls, детская обучающая игра, обучение буквам, обучение цифрам, Android">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_KZ">
+<meta property="og:site_name" content="Умные шарики">
+<meta property="og:title" content="Умные шарики — обучающая игра для детей">
+<meta property="og:description" content="Знакомство с буквами и цифрами в увлекательной игре для Android.">
+<meta property="og:url" content="https://chipssster.github.io/SmartBalls-site/">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Умные шарики — Smart Balls">
+<meta name="twitter:description" content="Обучающая игра для детей: буквы, цифры и игровые задания.">
 <title>Умные шарики — Smart Balls</title>
 <style>
 *{box-sizing:border-box}
@@ -87,6 +101,43 @@ h1{
  }
 }
 .btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+ a:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+ .skip-link {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 1000;
+    padding: 10px 14px;
+    background: #ffe69a;
+    color: #20243a;
+    border-radius: 8px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
 .small-note{margin-top:12px;color:#91a5c7;font-size:12px}
  .download-stats {
   margin-top: 12px;
@@ -137,7 +188,7 @@ footer{
 </style>
 </head>
 <body>
-
+<a class="skip-link" href="#main-content">Перейти к содержимому</a>
 <header class="wrap">
  <a class="logo" href="#">SMART BALLS</a>
  <nav class="nav" aria-label="Основная навигация">
@@ -149,7 +200,7 @@ footer{
  </nav>
 </header>
 
-<main>
+<main id="main-content">
  <div class="wrap hero">
   <div class="orb" aria-hidden="true">
    <span>🎈</span><span>🔵</span><span>⭐</span><span>🟡</span>
