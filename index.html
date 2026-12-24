@@ -61,6 +61,28 @@ h1{
  box-shadow:0 10px 28px #e9b84b35;
  transition:transform .2s,filter .2s
 }
+ .feedback-buttons {
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:14px;
+ margin:25px 0;
+}
+
+.feedback-buttons .btn {
+ min-width:220px;
+}
+
+@media (max-width:600px) {
+ .feedback-buttons {
+  flex-direction:column;
+  align-items:stretch;
+ }
+
+ .feedback-buttons .btn {
+  width:100%;
+ }
+}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
 .small-note{margin-top:12px;color:#91a5c7;font-size:12px}
  .download-stats {
@@ -217,9 +239,26 @@ footer{
 
  <section id="contact" class="wrap">
   <div class="panel contact">
-   <h2 class="section-title">Связаться с разработчиком</h2>
-   <p>Есть вопрос или предложение? Напишите нам.</p>
+   <h2 class="section-title">Обратная связь</h2>
+   <p>Помогите сделать «Умные шарики» ещё лучше!</p>
+
+   <div class="feedback-buttons">
+    <a class="btn" href="mailto:semadibaron@gmail.com?subject=Ошибка%20в%20игре%20Умные%20шарики">
+     🐛 Сообщить об ошибке
+    </a>
+
+    <a class="btn" href="mailto:semadibaron@gmail.com?subject=Предложение%20для%20игры%20Умные%20шарики">
+     💡 Предложить улучшение
+    </a>
+
+    <a class="btn" href="mailto:semadibaron@gmail.com?subject=Отзыв%20об%20игре%20Умные%20шарики">
+     ⭐ Оставить отзыв
+    </a>
+   </div>
+
+   <p>Или напишите напрямую:</p>
    <a href="mailto:semadibaron@gmail.com">semadibaron@gmail.com</a>
+
    <p class="small-note">
     Автор игры: Евгений "Chipssster" Шаркевич
    </p>
