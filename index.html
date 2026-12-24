@@ -135,10 +135,10 @@ footer{
    Обучающая игра для детей, в которой знакомство с буквами
    и цифрами превращается в увлекательное занятие.
   </p>
-  <a class="btn" href="https://github.com/Chipssster/SmartBalls-site/releases/download/v1.0.0/app-debug.apk">
+  <a class="btn" id="latest-apk-link" href="https://github.com/Chipssster/SmartBalls-site/releases/download/v1.0.0/app-debug.apk">
    ⬇ Скачать игру для Android
   </a>
-  <div class="small-note">Версия 1.0.0 · APK · Android</div>
+  <div class="small-note" id="latest-version">Версия 1.0.0 · APK · Android</div>
   <div class="download-stats">
   📥 Всего скачиваний APK: <strong id="download-count">Загрузка…</strong>
     </div>
@@ -182,7 +182,7 @@ footer{
    <p class="about" style="margin-bottom:22px">
     Установочный файл для устройств Android доступен бесплатно.
    </p>
-   <a class="btn" href="https://github.com/Chipssster/SmartBalls-site/releases/download/v1.0.0/app-debug.apk">
+   <a class="btn" id="download-apk-link" href="https://github.com/Chipssster/SmartBalls-site/releases/download/v1.0.0/app-debug.apk">
     ⬇ Скачать APK · 4,68 МБ
    </a>
    <p class="small-note">
@@ -196,6 +196,9 @@ footer{
  <section id="versions" class="wrap">
   <div class="panel">
    <h2 class="section-title">История версий</h2>
+   <div id="release-archive">
+  <p class="muted">Загрузка истории версий…</p>
+</div>
    <div class="release">
     <div>
      <div class="version">Версия 1.0.0</div>
@@ -266,6 +269,89 @@ async function loadDownloadCount() {
   }
 }
 
+ async function loadReleases() {
+  const archive = document.getElementById('release-archive');
+
+  try {
+    const response = await fetch(
+      'https://api.github.com/repos/Chipssster/SmartBalls-site/releases?per_page=100'
+    );
+
+    if (!response.ok) {
+      throw new Error('Ошибка загрузки релизов');
+    }
+
+    const releases = await response.json();
+    const stableReleases = releases.filter(
+      release => !release.draft && !release.prerelease
+    );
+
+    if (stableReleases.length === 0) {
+      archive.textContent = 'Пока нет опубликованных версий.';
+      return;
+    }
+
+    const latest = stableReleases[0];
+    const latestApk = latest.assets.find(
+      asset => asset.name.toLowerCase().endsWith('.apk')
+    );
+
+    document.getElementById('latest-version').textContent =
+      `Версия ${latest.tag_name} · APK · Android`;
+
+    if (latestApk) {
+      document.getElementById('latest-apk-link').href =
+        latestApk.browser_download_url;
+
+      document.getElementById('download-apk-link').href =
+        latestApk.browser_download_url;
+    }
+
+    archive.textContent = '';
+
+    stableReleases.forEach(release => {
+      const apk = release.assets.find(
+        asset => asset.name.toLowerCase().endsWith('.apk')
+      );
+
+      const item = document.createElement('div');
+      item.className = 'release';
+
+      const info = document.createElement('div');
+
+      const version = document.createElement('div');
+      version.className = 'version';
+      version.textContent = `Версия ${release.tag_name}`;
+
+      const date = document.createElement('div');
+      date.className = 'muted';
+      date.textContent = release.published_at
+        ? new Date(release.published_at).toLocaleDateString('ru-RU', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          })
+        : '';
+
+      info.append(version, date);
+
+      const link = document.createElement('a');
+      link.href = apk ? apk.browser_download_url : release.html_url;
+      link.textContent = apk ? 'Скачать APK ↗' : 'Страница релиза ↗';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+
+      item.append(info, link);
+      archive.append(item);
+    });
+
+  } catch (error) {
+    archive.textContent =
+      'Не удалось загрузить историю версий. Попробуйте обновить страницу.';
+  }
+}
+
+loadReleases();
 loadDownloadCount();
 </script>
 </body>
