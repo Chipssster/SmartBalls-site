@@ -2,6 +2,6 @@
   "name": "smartballs-site",
   "compatibility_date": "2026-12-25",
   "assets": {
-    "directory": "./"
+    "directory": "./public"
   }
 }
