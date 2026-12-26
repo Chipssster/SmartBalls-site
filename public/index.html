@@ -172,6 +172,22 @@ section{padding:42px 0}
 .release a{color:#ffdc7b;font-weight:800;text-decoration:none}
 .release a:hover{text-decoration:underline}
 .privacy{color:#c5d2ec;line-height:1.7;font-size:14px}
+ /* Галерея скриншотов */
+.gallery-shell{display:flex;align-items:center;justify-content:center;gap:14px;max-width:760px;margin:0 auto}
+.gallery-frame{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;background:#0b1325;border:1px solid #ffffff20;border-radius:18px;padding:12px;min-height:260px}
+.gallery-image{display:block;width:100%;max-height:560px;object-fit:contain;border-radius:10px;cursor:zoom-in}
+.gallery-arrow{flex:0 0 44px;width:44px;height:44px;border:1px solid #ffffff30;border-radius:50%;background:#263b60;color:#fff;font-size:26px;line-height:1;cursor:pointer;transition:background .2s,transform .2s}
+.gallery-arrow:hover{background:#385681;transform:scale(1.06)}
+.gallery-arrow:focus-visible,.gallery-dot:focus-visible,.gallery-image:focus-visible{outline:3px solid #ffdc7b;outline-offset:4px}
+.gallery-caption{text-align:center;color:#aebedb;font-size:13px;margin:14px 0 10px}
+.gallery-dots{display:flex;justify-content:center;gap:9px}
+.gallery-dot{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#607392;cursor:pointer}
+.gallery-dot[aria-current="true"]{background:#ffdc7b;transform:scale(1.25)}
+.gallery-lightbox{width:min(94vw,1000px);max-width:1000px;max-height:94vh;padding:18px;border:1px solid #ffffff35;border-radius:18px;background:#101b30;color:#fff}
+.gallery-lightbox::backdrop{background:#050914dd}
+.gallery-lightbox img{display:block;max-width:100%;max-height:78vh;margin:0 auto;object-fit:contain}
+.gallery-lightbox button{display:block;margin:0 0 12px auto;padding:8px 13px;border:0;border-radius:9px;background:#ffdc7b;color:#20243a;font-weight:800;cursor:pointer}
+@media(max-width:600px){.gallery-shell{gap:7px}.gallery-arrow{flex-basis:36px;width:36px;height:36px;font-size:22px}.gallery-frame{padding:7px;min-height:220px}.gallery-image{max-height:62vh}}
 .privacy a,.contact a{color:#ffdc7b;text-decoration:none}
 .contact{text-align:center;color:#c5d2ec;line-height:1.8}
 footer{
@@ -253,6 +269,28 @@ footer{
    </article>
   </div>
  </section>
+ <section id="gallery" class="wrap">
+  <div class="panel">
+    <h2 class="section-title">Галерея Smart Balls</h2>
+    <p class="about" style="margin-bottom:22px">
+      Посмотрите, как выглядят задания и игровые экраны «Умных шариков».
+    </p>
+    <div class="gallery-shell" aria-label="Галерея скриншотов">
+      <button class="gallery-arrow" id="gallery-prev" type="button" aria-label="Предыдущий скриншот">‹</button>
+      <div class="gallery-frame">
+        <img class="gallery-image" id="gallery-image" src="screenshots/screenshots1.png" alt="Скриншот игры Smart Balls, 1 из 8" tabindex="0">
+      </div>
+      <button class="gallery-arrow" id="gallery-next" type="button" aria-label="Следующий скриншот">›</button>
+    </div>
+    <p class="gallery-caption" id="gallery-caption" aria-live="polite">1 из 8</p>
+    <div class="gallery-dots" id="gallery-dots" aria-label="Выбор скриншота"></div>
+  </div>
+</section>
+
+<dialog class="gallery-lightbox" id="gallery-lightbox" aria-label="Увеличенный скриншот">
+  <button type="button" id="gallery-close">Закрыть ✕</button>
+  <img id="gallery-large-image" src="screenshots/screenshots1.png" alt="Увеличенный скриншот Smart Balls">
+</dialog>
 
  <section id="download" class="wrap">
   <div class="panel" style="text-align:center">
@@ -441,7 +479,81 @@ async function loadDownloadCount() {
       'Не удалось загрузить историю версий. Попробуйте обновить страницу.';
   }
 }
+// Галерея скриншотов Smart Balls
+const galleryImages = Array.from({ length: 8 }, (_, index) =>
+  `screenshots/screenshots${index + 1}.png`
+);
+let galleryIndex = 0;
 
+const galleryImage = document.getElementById('gallery-image');
+const galleryCaption = document.getElementById('gallery-caption');
+const galleryDots = document.getElementById('gallery-dots');
+const galleryLightbox = document.getElementById('gallery-lightbox');
+const galleryLargeImage = document.getElementById('gallery-large-image');
+
+function showGalleryImage(index) {
+  galleryIndex = (index + galleryImages.length) % galleryImages.length;
+  const src = galleryImages[galleryIndex];
+
+  galleryImage.src = src;
+  galleryImage.alt = `Скриншот игры Smart Balls, ${galleryIndex + 1} из ${galleryImages.length}`;
+  galleryCaption.textContent = `${galleryIndex + 1} из ${galleryImages.length}`;
+
+  galleryDots.querySelectorAll('button').forEach((dot, dotIndex) => {
+    dot.setAttribute('aria-current', dotIndex === galleryIndex ? 'true' : 'false');
+  });
+}
+
+galleryImages.forEach((_, index) => {
+  const dot = document.createElement('button');
+  dot.type = 'button';
+  dot.className = 'gallery-dot';
+  dot.setAttribute('aria-label', `Показать скриншот ${index + 1}`);
+  dot.addEventListener('click', () => showGalleryImage(index));
+  galleryDots.append(dot);
+});
+
+document.getElementById('gallery-prev').addEventListener('click', () => {
+  showGalleryImage(galleryIndex - 1);
+});
+
+document.getElementById('gallery-next').addEventListener('click', () => {
+  showGalleryImage(galleryIndex + 1);
+});
+
+function openGalleryLightbox() {
+  galleryLargeImage.src = galleryImages[galleryIndex];
+  galleryLargeImage.alt = `Увеличенный скриншот Smart Balls, ${galleryIndex + 1} из ${galleryImages.length}`;
+  galleryLightbox.showModal();
+}
+
+galleryImage.addEventListener('click', openGalleryLightbox);
+
+galleryImage.addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    openGalleryLightbox();
+  }
+});
+
+document.getElementById('gallery-close').addEventListener('click', () => {
+  galleryLightbox.close();
+});
+
+let galleryTouchStartX = 0;
+
+galleryImage.addEventListener('touchstart', event => {
+  galleryTouchStartX = event.changedTouches[0].screenX;
+}, { passive: true });
+
+galleryImage.addEventListener('touchend', event => {
+  const deltaX = event.changedTouches[0].screenX - galleryTouchStartX;
+  if (Math.abs(deltaX) > 45) {
+    showGalleryImage(galleryIndex + (deltaX < 0 ? 1 : -1));
+  }
+}, { passive: true });
+
+showGalleryImage(0);
 loadReleases();
 loadDownloadCount();
 </script>
