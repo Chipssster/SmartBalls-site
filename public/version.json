@@ -1,6 +1,6 @@
 {
-  "versionName": "1.0.1",
-  "versionCode": 5,
+  "versionName": "1.0.2",
+  "versionCode": 6,
   "apkUrl": "https://github.com/Chipssster/SmartBalls-site/releases/latest/download/app-release.apk",
-  "releaseNotes": "Текущая стабильная версия SmartBalls."
+  "releaseNotes": "Добавлена проверка и установка обновлений прямо из приложения."
 }
