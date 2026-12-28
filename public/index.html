@@ -406,34 +406,66 @@ async function loadDownloadCount() {
     counter.textContent = 'временно недоступно';
   }
 }
-function loadReleases() {
+async function loadReleases() {
   const archive = document.getElementById('release-archive');
 
   archive.textContent = '';
 
-  const item = document.createElement('div');
-  item.className = 'release';
+  try {
+    const response = await fetch('/api/releases');
 
-  const info = document.createElement('div');
+    if (!response.ok) {
+      throw new Error('Release API error');
+    }
 
-  const version = document.createElement('div');
-  version.className = 'version';
-  version.textContent = 'Версия 1.1.0';
+    const data = await response.json();
 
-  const date = document.createElement('div');
-  date.className = 'muted';
-  date.textContent = 'Последний опубликованный выпуск';
+    if (!Array.isArray(data.releases)) {
+      throw new Error('Invalid release data');
+    }
 
-  info.append(version, date);
+    if (data.releases.length === 0) {
+      archive.textContent = 'Опубликованных версий пока нет.';
+      return;
+    }
 
-  const link = document.createElement('a');
-  link.href = 'https://github.com/Chipssster/SmartBallsAndroid/releases/download/v1.1.0/app-release.apk';
-  link.textContent = 'Скачать APK ↗';
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
+    data.releases.forEach(release => {
+      const item = document.createElement('div');
+      item.className = 'release';
 
-  item.append(info, link);
-  archive.append(item);
+      const info = document.createElement('div');
+
+      const version = document.createElement('div');
+      version.className = 'version';
+      version.textContent = release.name || release.tagName;
+
+      const date = document.createElement('div');
+      date.className = 'muted';
+
+      const publishedDate = new Date(release.publishedAt);
+
+      date.textContent = Number.isNaN(publishedDate.getTime())
+        ? 'Дата выпуска не указана'
+        : `Опубликована: ${publishedDate.toLocaleDateString('ru-RU')}`;
+
+      info.append(version, date);
+      item.append(info);
+
+      (release.assets || []).forEach(asset => {
+        const link = document.createElement('a');
+        link.href = asset.downloadUrl;
+        link.textContent = 'Скачать APK ↗';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        item.append(link);
+      });
+
+      archive.append(item);
+    });
+
+  } catch (error) {
+    archive.textContent = 'Не удалось загрузить историю версий.';
+  }
 }
 // Галерея скриншотов Smart Balls
 const galleryImages = Array.from({ length: 8 }, (_, index) =>
