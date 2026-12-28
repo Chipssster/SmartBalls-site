@@ -280,11 +280,11 @@ footer{
     <div class="gallery-shell" aria-label="Галерея скриншотов">
       <button class="gallery-arrow" id="gallery-prev" type="button" aria-label="Предыдущий скриншот">‹</button>
       <div class="gallery-frame">
-        <img class="gallery-image" id="gallery-image" src="screenshots/screenshots1.png" alt="Скриншот игры Smart Balls, 1 из 8" tabindex="0">
+        <img class="gallery-image" id="gallery-image" src="screenshots/screenshots1.png" alt="Скриншот игры Smart Balls, 1 из 12" tabindex="0">
       </div>
       <button class="gallery-arrow" id="gallery-next" type="button" aria-label="Следующий скриншот">›</button>
     </div>
-    <p class="gallery-caption" id="gallery-caption" aria-live="polite">1 из 8</p>
+    <p class="gallery-caption" id="gallery-caption" aria-live="polite">1 из 12</p>
     <div class="gallery-dots" id="gallery-dots" aria-label="Выбор скриншота"></div>
   </div>
 </section>
@@ -468,7 +468,7 @@ async function loadReleases() {
   }
 }
 // Галерея скриншотов Smart Balls
-const galleryImages = Array.from({ length: 8 }, (_, index) =>
+const galleryImages = Array.from({ length: 12 }, (_, index) =>
   `screenshots/screenshots${index + 1}.png`
 );
 let galleryIndex = 0;
