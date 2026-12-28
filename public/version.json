@@ -1,6 +1,6 @@
 {
-  "versionName": "1.0.2",
-  "versionCode": 6,
-  "apkUrl": "https://github.com/Chipssster/SmartBalls-site/releases/latest/download/app-release.apk",
-  "releaseNotes": "Добавлена проверка и установка обновлений прямо из приложения."
+  "versionName": "1.1.0",
+  "versionCode": 7,
+  "apkUrl": "https://github.com/Chipssster/SmartBallsAndroid/releases/download/v1.1.0/app-release.apk",
+  "releaseNotes": "Добавлены детские профили, достижения, адаптивная сложность, кабинет родителей и персональная программа обучения."
 }
